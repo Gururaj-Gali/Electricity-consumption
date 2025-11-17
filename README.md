@@ -275,3 +275,5 @@ This project is open source and available for educational purposes.
 
 For questions or issues, please open an issue in the repository.
 
+#   E l e c t r i c i t y - c o n s u m p t i o n  
+ 
