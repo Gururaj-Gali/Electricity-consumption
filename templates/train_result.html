@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Training Results - Electricity Predictor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Training Complete! ✅</h1>
+    <p>{{ message }}</p>
+</div>
+
+<div class="alert alert-success">
+    <strong>Model Type:</strong> {{ model_type|replace('_', ' ')|title }}<br>
+    Model has been successfully trained and saved.
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <div class="metric-label">R² Score</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics['R2 Score']) }}</div>
+        <div class="metric-desc">Higher is better (max: 1.0)</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">RMSE</div>
+        <div class="metric-value">{{ "%.2f"|format(metrics['RMSE']) }}</div>
+        <div class="metric-desc">Root Mean Squared Error</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">MAE</div>
+        <div class="metric-value">{{ "%.2f"|format(metrics['MAE']) }}</div>
+        <div class="metric-desc">Mean Absolute Error</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">MSE</div>
+        <div class="metric-value">{{ "%.2f"|format(metrics['MSE']) }}</div>
+        <div class="metric-desc">Mean Squared Error</div>
+    </div>
+</div>
+
+{% if feature_importance %}
+<div class="card">
+    <h2>Feature Importance</h2>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Importance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in feature_importance %}
+                <tr>
+                    <td>{{ item.feature|replace('_', ' ')|title }}</td>
+                    <td>{{ "%.4f"|format(item.importance) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% if plot_urls %}
+<div class="card">
+    <h2>Visualizations</h2>
+    
+    {% if plot_urls.actual_vs_predicted %}
+    <div class="plot-container">
+        <h3>Actual vs Predicted Consumption</h3>
+        <img src="data:image/png;base64,{{ plot_urls.actual_vs_predicted }}" alt="Actual vs Predicted" class="plot-image">
+    </div>
+    {% endif %}
+    
+    {% if plot_urls.correlation %}
+    <div class="plot-container">
+        <h3>Correlation Matrix</h3>
+        <img src="data:image/png;base64,{{ plot_urls.correlation }}" alt="Correlation Matrix" class="plot-image">
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="action-buttons">
+    <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Predictions</a>
+    <a href="{{ url_for('train') }}" class="btn btn-secondary">Train Another Model</a>
+</div>
+{% endblock %}
+

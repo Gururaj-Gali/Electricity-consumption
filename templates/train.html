@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Train Model - Electricity Predictor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Train Model</h1>
+    <p>Train a machine learning model on your electricity consumption data</p>
+</div>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data" class="train-form">
+        <div class="form-group">
+            <label for="model_type">Model Type</label>
+            <select name="model_type" id="model_type" class="form-control" required>
+                <option value="random_forest" selected>Random Forest (Recommended)</option>
+                <option value="linear">Linear Regression</option>
+            </select>
+            <small class="form-text">Random Forest handles non-linear relationships better</small>
+        </div>
+
+        <div class="form-group">
+            <label>Data Source</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="use_sample_data" checked>
+                    <span>Use Sample Data</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="use_sample_data" id="use_upload">
+                    <span>Upload CSV File</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group" id="file-upload-group" style="display: none;">
+            <label for="file">Upload CSV File</label>
+            <input type="file" name="file" id="file" accept=".csv" class="form-control">
+            <small class="form-text">CSV must contain: temperature, humidity, electricity_consumption columns</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Train Model</button>
+    </form>
+</div>
+
+<div class="info-box">
+    <h3>📋 Data Format Requirements</h3>
+    <p>Your CSV file should have the following columns:</p>
+    <ul>
+        <li><strong>temperature</strong> - Temperature in Celsius</li>
+        <li><strong>humidity</strong> - Humidity percentage</li>
+        <li><strong>electricity_consumption</strong> - Consumption in kWh</li>
+        <li><strong>date</strong> (optional) - Date column for time-based features</li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const useUpload = document.getElementById('use_upload');
+    const fileUploadGroup = document.getElementById('file-upload-group');
+    
+    useUpload.addEventListener('change', function() {
+        if (this.checked) {
+            fileUploadGroup.style.display = 'block';
+            document.getElementById('file').required = true;
+        }
+    });
+    
+    document.querySelector('input[type="radio"][name="use_sample_data"]:not(#use_upload)').addEventListener('change', function() {
+        if (this.checked) {
+            fileUploadGroup.style.display = 'none';
+            document.getElementById('file').required = false;
+        }
+    });
+});
+</script>
+{% endblock %}
+

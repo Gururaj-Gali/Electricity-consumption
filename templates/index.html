@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Electricity Consumption Prediction</h1>
+        <p class="hero-subtitle">Predict future electricity consumption based on temperature and humidity using machine learning</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('train') }}" class="btn btn-primary">Train Model</a>
+            <a href="{{ url_for('predict') }}" class="btn btn-secondary">Make Predictions</a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Data Processing</h3>
+            <p>Upload your historical data or use sample data to train the model</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Machine Learning</h3>
+            <p>Train Random Forest or Linear Regression models for accurate predictions</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔮</div>
+            <h3>Future Predictions</h3>
+            <p>Predict electricity consumption for future dates based on forecasted weather</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Visualizations</h3>
+            <p>View interactive charts and analysis of your data and predictions</p>
+        </div>
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>Prepare Data</h3>
+            <p>Upload CSV file with temperature, humidity, and electricity consumption data</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>Train Model</h3>
+            <p>Select a model type and train it on your historical data</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>Make Predictions</h3>
+            <p>Input temperature and humidity values to predict future consumption</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

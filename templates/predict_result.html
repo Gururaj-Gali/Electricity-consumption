@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Results - Electricity Predictor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Prediction Results</h1>
+</div>
+
+{% if prediction_type == 'single' %}
+<div class="card">
+    <h2>Single Prediction</h2>
+    <div class="prediction-result">
+        <div class="prediction-card">
+            <div class="prediction-label">Temperature</div>
+            <div class="prediction-value">{{ "%.1f"|format(temperature) }}°C</div>
+        </div>
+        <div class="prediction-card">
+            <div class="prediction-label">Humidity</div>
+            <div class="prediction-value">{{ "%.1f"|format(humidity) }}%</div>
+        </div>
+        <div class="prediction-card highlight">
+            <div class="prediction-label">Predicted Consumption</div>
+            <div class="prediction-value large">{{ "%.2f"|format(prediction) }} kWh</div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <h2>Batch Predictions ({{ num_days }} days)</h2>
+    
+    {% if plot_url %}
+    <div class="plot-container">
+        <img src="data:image/png;base64,{{ plot_url }}" alt="Future Predictions" class="plot-image">
+    </div>
+    {% endif %}
+    
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Temperature (°C)</th>
+                    <th>Humidity (%)</th>
+                    <th>Predicted Consumption (kWh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pred in predictions %}
+                <tr>
+                    <td>{{ pred.date if pred.date else 'N/A' }}</td>
+                    <td>{{ "%.2f"|format(pred.temperature) }}</td>
+                    <td>{{ "%.2f"|format(pred.humidity) }}</td>
+                    <td><strong>{{ "%.2f"|format(pred.predicted_consumption) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="action-buttons">
+    <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Another Prediction</a>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Home</a>
+</div>
+{% endblock %}
+

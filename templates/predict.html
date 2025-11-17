@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Make Predictions - Electricity Predictor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Make Predictions</h1>
+    <p>Predict electricity consumption based on temperature and humidity</p>
+</div>
+
+<div class="card">
+    <form method="POST" class="predict-form" id="predictForm">
+        <div class="form-group">
+            <label for="prediction_type">Prediction Type</label>
+            <select name="prediction_type" id="prediction_type" class="form-control" required>
+                <option value="single" selected>Single Prediction</option>
+                <option value="batch">Batch Prediction (Multiple Days)</option>
+            </select>
+        </div>
+
+        <div id="single-prediction">
+            <div class="form-group">
+                <label for="temperature">Temperature (°C)</label>
+                <input type="number" name="temperature" id="temperature" 
+                       class="form-control" step="0.1" min="-50" max="50" 
+                       placeholder="e.g., 25.5" required>
+            </div>
+
+            <div class="form-group">
+                <label for="humidity">Humidity (%)</label>
+                <input type="number" name="humidity" id="humidity" 
+                       class="form-control" step="0.1" min="0" max="100" 
+                       placeholder="e.g., 65.0" required>
+            </div>
+        </div>
+
+        <div id="batch-prediction" style="display: none;">
+            <div class="form-group">
+                <label for="num_days">Number of Days</label>
+                <input type="number" name="num_days" id="num_days" 
+                       class="form-control" min="1" max="365" value="7">
+            </div>
+
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" name="start_date" id="start_date" 
+                       class="form-control">
+            </div>
+
+            <div class="info-box">
+                <p><strong>Note:</strong> For batch predictions, the system will generate sample temperature and humidity values. In a production system, you would provide actual forecast data.</p>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Predict</button>
+    </form>
+</div>
+
+<div class="info-box">
+    <h3>💡 Tips</h3>
+    <ul>
+        <li>Temperature range: -50°C to 50°C</li>
+        <li>Humidity range: 0% to 100%</li>
+        <li>Make sure you have trained a model before making predictions</li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const predictionType = document.getElementById('prediction_type');
+    const singlePrediction = document.getElementById('single-prediction');
+    const batchPrediction = document.getElementById('batch-prediction');
+    
+    // Set default date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('start_date').value = today;
+    
+    predictionType.addEventListener('change', function() {
+        if (this.value === 'single') {
+            singlePrediction.style.display = 'block';
+            batchPrediction.style.display = 'none';
+            document.getElementById('temperature').required = true;
+            document.getElementById('humidity').required = true;
+        } else {
+            singlePrediction.style.display = 'none';
+            batchPrediction.style.display = 'block';
+            document.getElementById('temperature').required = false;
+            document.getElementById('humidity').required = false;
+        }
+    });
+});
+</script>
+{% endblock %}
+
